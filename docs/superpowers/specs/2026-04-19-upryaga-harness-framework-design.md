@@ -132,11 +132,37 @@ The runner:
 - Reports summary metrics: accuracy, avg iterations, avg tokens, total cost
 - Supports `limit` parameter for quick iteration during development
 
-## Project Structure
+## Project Setup
+
+Follows the same setup as the `lythonic` project (simple-modern-uv template):
+
+- **Build system**: hatchling + uv-dynamic-versioning (version from git tags)
+- **Package manager**: uv (never use pip or python directly)
+- **Linting**: ruff (check + format) + basedpyright + codespell, via `devtools/lint.py`
+- **Testing**: pytest + pytest-asyncio + pytest-cov
+- **CI**: GitHub Actions — matrix test on Python 3.11-3.13 across ubuntu/macos/windows
+- **Publishing**: PyPI via trusted publishing on GitHub release
+- **Python version**: 3.11+ (use modern Python: type annotations, generics, `from __future__ import annotations`)
+- **GitHub repo**: `walnutgeek/upryaga`
+
+### Project Structure
 
 ```
 upryaga/
 ├── pyproject.toml
+├── Makefile                        # install, lint, test, build shortcuts
+├── .python-version                 # 3.11
+├── .gitignore
+├── devtools/
+│   └── lint.py                     # codespell + ruff + basedpyright
+├── .github/
+│   └── workflows/
+│       ├── ci.yml                  # matrix CI
+│       └── publish.yml             # PyPI publish on release
+├── .claude/
+│   └── skills/
+│       └── do_release/
+│           └── SKILL.md            # release preparation skill
 ├── src/
 │   └── upryaga/
 │       ├── __init__.py
@@ -167,7 +193,7 @@ upryaga/
 - `datasets` — HuggingFace dataset loading (for benchmarks)
 - `scikit-learn` — TF-IDF similarity for memory retrieval
 
-Dev dependencies: `pytest`, `pytest-asyncio`.
+Dev dependencies: `pytest`, `pytest-sugar`, `pytest-asyncio`, `pytest-cov`, `ruff`, `basedpyright`, `codespell`, `rich`, `funlog`, `coverage`.
 
 ## Usage Example
 
